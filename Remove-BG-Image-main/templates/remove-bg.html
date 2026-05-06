@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Digital Atelier | Workspace</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300;0,400;0,700;1,300&family=Inter:wght@300;400;500&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed": "#e6deff",
+                        "secondary-fixed-dim": "#c8c6c8",
+                        "on-tertiary-container": "#9782ff",
+                        "tertiary-fixed-dim": "#cabeff",
+                        "on-primary-fixed": "#211b00",
+                        "on-background": "#e5e2e1",
+                        "primary": "#dac769",
+                        "primary-fixed-dim": "#dac769",
+                        "surface-dim": "#131313",
+                        "on-primary-fixed-variant": "#524700",
+                        "on-primary-container": "#a5953d",
+                        "secondary-fixed": "#e4e2e4",
+                        "on-secondary-container": "#b7b4b7",
+                        "surface": "#131313",
+                        "surface-variant": "#353534",
+                        "on-secondary-fixed-variant": "#474649",
+                        "on-tertiary-fixed-variant": "#4723be",
+                        "inverse-on-surface": "#313030",
+                        "surface-bright": "#393939",
+                        "inverse-primary": "#6c5e06",
+                        "on-secondary-fixed": "#1b1b1d",
+                        "primary-container": "#352d00",
+                        "surface-container": "#201f1f",
+                        "secondary-container": "#474649",
+                        "secondary": "#c8c6c8",
+                        "on-secondary": "#303032",
+                        "error": "#ffb4ab",
+                        "primary-fixed": "#f7e382",
+                        "on-tertiary-fixed": "#1c0062",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-tint": "#dac769",
+                        "surface-container-highest": "#353534",
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "background": "#131313",
+                        "on-primary": "#393000",
+                        "outline": "#909095",
+                        "inverse-surface": "#e5e2e1",
+                        "tertiary": "#cabeff",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-tertiary": "#30009a",
+                        "on-surface-variant": "#c6c6cb",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-container": "#2d0091",
+                        "on-surface": "#e5e2e1",
+                        "outline-variant": "#45474a",
+                        "surface-container-high": "#2a2a2a"
+                    },
+                    fontFamily: {
+                        "headline": ["Noto Serif"],
+                        "body": ["Inter"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .editorial-shadow {
+            box-shadow: 0 40px 60px -15px rgba(229, 226, 225, 0.06);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(218, 199, 105, 0.2);
+            border-radius: 10px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(218, 199, 105, 0.4);
+        }
+
+        .workspace-scroll {
+            scrollbar-gutter: stable both-edges;
+        }
+
+        .composition-stage {
+            background-image:
+                linear-gradient(45deg, rgba(255,255,255,0.05) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(255,255,255,0.05) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.05) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.05) 75%);
+            background-size: 28px 28px;
+            background-position: 0 0, 0 14px, 14px -14px, -14px 0;
+        }
+
+        .selection-shape {
+            cursor: pointer;
+            fill: rgba(239, 68, 68, 0.14);
+            stroke: #ef4444;
+            stroke-width: 3;
+            vector-effect: non-scaling-stroke;
+            transition: fill 0.15s ease, stroke 0.15s ease, opacity 0.15s ease;
+        }
+
+        .selection-shape:hover {
+            fill: rgba(239, 68, 68, 0.2);
+        }
+
+        .selection-shape.selected {
+            fill: rgba(218, 199, 105, 0.2);
+            stroke: #dac769;
+        }
+
+        .candidate-card {
+            border: 1px solid rgba(144, 144, 149, 0.18);
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .candidate-card.selected {
+            border-color: rgba(218, 199, 105, 0.8);
+            background: rgba(218, 199, 105, 0.08);
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131313]/60 backdrop-blur-xl flex justify-between items-center px-6 md:px-12 h-20">
+    <div class="text-2xl font-['Noto_Serif'] italic text-[#dac769]">Digital Atelier</div>
+
+    <div class="hidden md:flex gap-10 font-['Noto_Serif'] font-light tracking-tight items-center">
+        <a class="text-[#e5e2e1]/60 hover:text-[#e5e2e1] transition-all duration-500" href="/">Home</a>
+        <a class="text-[#dac769] border-b border-[#dac769] pb-1 transition-all duration-500" href="/remove-bg">Workspace</a>
+        <a class="text-[#e5e2e1]/60 hover:text-[#e5e2e1] transition-all duration-500" href="/">Gallery</a>
+        <a class="text-[#e5e2e1]/60 hover:text-[#e5e2e1] transition-all duration-500" href="/">Credits</a>
+    </div>
+
+    <div class="flex items-center gap-6">
+        <button id="newProjectBtnTop" type="button" class="bg-[#dac769] text-[#393000] px-6 py-2 rounded-full font-label font-bold text-sm tracking-wide hover:bg-[#a5953d] transition-all duration-400">
+            Upload
+        </button>
+        <span class="material-symbols-outlined text-[#dac769] text-3xl cursor-pointer">account_circle</span>
+    </div>
+</nav>
+
+<main class="mt-24 px-6 md:px-12 pb-12 flex-grow">
+    <!-- hidden inputs -->
+    <input id="newProjectInput" type="file" accept="image/*" class="hidden"/>
+    <input id="backgroundUploadInput" type="file" accept="image/png,image/jpeg,image/jpg" class="hidden"/>
+    <input id="addSubjectInput" type="file" accept="image/*" multiple class="hidden"/>
+
+    <!-- Header Section -->
+    <header class="mb-12 flex flex-col md:flex-row justify-between items-end gap-8">
+        <div class="max-w-2xl">
+            <h1 class="font-headline text-5xl font-light tracking-tight mb-4">
+                The Refinement <span class="italic">Process</span>
+            </h1>
+            <p class="font-body text-on-surface-variant max-w-lg leading-relaxed">
+                Transform your subjects into editorial masterpieces. Our neural engine carefully isolates textures, preserving the delicate integrity of every edge.
+            </p>
+        </div>
+
+        <div class="w-full md:w-auto">
+            <div id="newProjectCard" class="group relative bg-surface-container-low p-6 rounded-lg border border-outline-variant/15 flex items-center gap-6 cursor-pointer hover:bg-surface-container-high transition-all duration-500">
+                <div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center border border-outline-variant/10">
+                    <span class="material-symbols-outlined text-primary text-3xl">add_photo_alternate</span>
+                </div>
+                <div>
+                    <span class="font-label text-xs uppercase tracking-widest text-primary block mb-1">New Project</span>
+                    <span class="font-body text-on-surface/80">Upload a different image</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Left Column -->
+        <div class="lg:col-span-8 space-y-8">
+            <div class="relative bg-surface-container-low rounded-xl p-4 editorial-shadow overflow-hidden group">
+                <!-- Tab Navigation -->
+                <div class="absolute top-6 left-6 z-50 flex gap-2 p-1.5 bg-surface-container-highest/90 backdrop-blur-xl rounded-full border border-primary/20 shadow-2xl">
+                    <button id="resultTab" type="button" class="px-6 py-2 rounded-full font-label text-xs font-bold bg-[#dac769] text-[#393000] shadow-sm transition-all duration-300">
+                        Result
+                    </button>
+                    <button id="originalTab" type="button" class="px-6 py-2 rounded-full font-label text-xs font-semibold text-on-surface/80 bg-surface-container-low/50 hover:bg-surface-container-low hover:text-on-surface transition-all duration-300">
+                        Original
+                    </button>
+                </div>
+
+                <aside id="layerSidebar" class="hidden md:flex absolute top-24 left-6 z-40 w-60 max-h-[calc(100%-8rem)] flex-col rounded-2xl border border-outline-variant/25 bg-surface-container-highest/90 backdrop-blur-xl shadow-2xl">
+                    <div class="px-4 py-3 border-b border-outline-variant/20 flex items-center justify-between">
+                        <h3 class="font-label text-[11px] uppercase tracking-[0.2em] text-on-surface-variant">Layers</h3>
+                        <span id="layerCount" class="text-[11px] font-label text-primary">0</span>
+                    </div>
+                    <div id="layerList" class="p-3 space-y-2 overflow-y-auto custom-scrollbar"></div>
+                    <p class="px-4 pb-3 text-[10px] leading-relaxed text-on-surface-variant">
+                        Kéo thả để đổi thứ tự lớp. Lớp trên cùng sẽ đè lên lớp bên dưới.
+                    </p>
+                </aside>
+
+                <!-- Main Image Display -->
+                <div id="workspaceStage" class="workspace-scroll custom-scrollbar aspect-[16/10] rounded-lg overflow-scroll bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-surface-container-high to-surface-container-low flex items-center justify-center relative">
+                    <div class="absolute inset-0 flex items-center justify-center z-0 opacity-20 pointer-events-none">
+                        <div class="w-96 h-96 bg-tertiary/10 blur-[100px] rounded-full animate-pulse"></div>
+                    </div>
+
+                    <div id="compositionStage" class="composition-stage absolute inset-0 hidden">
+                        <img
+                                id="backgroundImage"
+                                alt="Selected Background"
+                                class="absolute inset-0 h-full w-full object-cover hidden"
+                                src=""
+                        />
+                        <div id="foregroundLayerStage" class="absolute inset-0"></div>
+                        <div id="selectionOverlay" class="absolute inset-0 hidden"></div>
+                    </div>
+
+                    <!-- result image -->
+                    <img
+                            id="resultImage"
+                            alt="Processed Result"
+                            class="max-h-full w-auto object-contain relative z-10 drop-shadow-2xl"
+                            src=""
+                    />
+
+                    <!-- original image -->
+                    <img
+                            id="originalImage"
+                            alt="Original Upload"
+                            class="max-h-full w-auto object-contain relative z-10 drop-shadow-2xl hidden"
+                            src=""
+                    />
+
+                    <!-- empty state -->
+                    <div id="emptyState" class="absolute inset-0 flex flex-col items-center justify-center text-center px-6 z-20">
+                        <span class="material-symbols-outlined text-primary text-5xl mb-4">image</span>
+                        <p class="font-headline text-2xl mb-2">No image loaded</p>
+                        <p class="text-on-surface-variant text-sm">Upload an image from Home or start a new project here.</p>
+                    </div>
+                </div>
+
+                <!-- Action Bar -->
+                <div class="mt-6 flex justify-between items-center gap-4 flex-wrap">
+                    <div class="flex items-center gap-4 text-on-surface-variant font-label text-sm">
+                        <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+                        <span id="statusText">Ready for processing</span>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <button id="removeBgBtn" type="button" class="group flex items-center gap-3 bg-surface-container-high px-6 py-3 rounded-full text-on-surface font-label font-bold tracking-widest uppercase text-xs transition-transform active:scale-95 hover:bg-surface-container-highest">
+                            Remove BG
+                        </button>
+                        <button id="addSubjectBtn" type="button" class="group flex items-center gap-2 bg-surface-container-high px-6 py-3 rounded-full text-on-surface font-label font-bold tracking-widest uppercase text-xs transition-transform active:scale-95 hover:bg-surface-container-highest">
+                            Add Subject
+                        </button>
+                        <button id="cutModeBtn" type="button" class="group flex items-center gap-2 bg-surface-container-high px-6 py-3 rounded-full text-on-surface font-label font-bold tracking-widest uppercase text-xs transition-transform active:scale-95 hover:bg-surface-container-highest" aria-pressed="false">
+                            Cut
+                        </button>
+
+                        <button id="downloadBtn" type="button" class="group flex items-center gap-3 bg-gradient-to-br from-primary to-on-primary-container px-8 py-3 rounded-full text-on-primary font-label font-bold tracking-widest uppercase text-xs transition-transform active:scale-95">
+                            Download Master
+                            <span class="material-symbols-outlined text-sm">download</span>
+                        </button>
+                    </div>
+                </div>
+                <div id="removeProgressCard" class="hidden mt-4 bg-surface-container-low rounded-lg border border-outline-variant/20 p-3 space-y-2">
+                    <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-on-surface-variant">
+                        <span>Remove Background Progress</span>
+                        <span id="removeProgressPercent">0%</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-surface-container-highest overflow-hidden">
+                        <div id="removeProgressBar" class="h-full bg-gradient-to-r from-primary to-tertiary transition-all duration-300" style="width: 0%;"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] text-on-surface-variant">
+                        <span>Elapsed: <span id="removeElapsedTime">00:00</span></span>
+                        <span>ETA: <span id="removeEtaTime">--:--</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="lg:col-span-4 space-y-8 h-[calc(100vh-280px)] overflow-y-auto pr-2 custom-scrollbar">
+            <!-- AI Background Prompt -->
+            <section class="space-y-4">
+                <div class="flex items-center justify-between gap-3">
+                    <h3 class="font-label text-xs uppercase tracking-[0.2em] text-on-surface-variant">Detect Objects</h3>
+                    <div class="flex items-center gap-3">
+                        <select
+                                id="targetModeSelect"
+                                class="bg-surface-container-high text-[11px] uppercase tracking-[0.16em] text-on-surface-variant border border-outline-variant/30 rounded-full px-3 py-1.5 focus:border-primary focus:ring-0"
+                        >
+                            <option value="person">Person Only</option>
+                            <option value="object" selected>Object Only</option>
+                        </select>
+                        <span id="selectionCount" class="text-[11px] uppercase tracking-[0.16em] text-on-surface-variant">0 selected</span>
+                    </div>
+                </div>
+                <div class="bg-surface-container-low rounded-lg p-4 space-y-3">
+                    <div class="flex gap-3 flex-wrap">
+                        <button id="detectRegionsBtn" type="button" class="px-4 py-3 rounded-full bg-surface-container-high text-on-surface font-label font-bold tracking-[0.16em] text-[11px] uppercase hover:bg-surface-container-highest transition-all">
+                            Run Detection
+                        </button>
+                        <button id="applySelectionBtn" type="button" class="px-4 py-3 rounded-full bg-[#dac769] text-[#393000] font-label font-bold tracking-[0.16em] text-[11px] uppercase hover:bg-[#a5953d] transition-all">
+                            Keep Selected
+                        </button>
+                        <button id="clearSelectionBtn" type="button" class="px-4 py-3 rounded-full border border-outline-variant/30 text-on-surface/80 font-label font-bold tracking-[0.16em] text-[11px] uppercase hover:border-primary/40 hover:text-primary transition-all">
+                            Clear
+                        </button>
+                    </div>
+
+                    <p class="text-xs leading-relaxed text-on-surface-variant">
+                        Chọn Person Only hoặc Object Only rồi chạy Smart Detection.
+                    </p>
+                    <div id="detectProgressCard" class="hidden bg-surface-container rounded-lg border border-outline-variant/20 p-3 space-y-2">
+                        <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-on-surface-variant">
+                            <span>Detection Progress</span>
+                            <span id="detectProgressPercent">0%</span>
+                        </div>
+                        <div class="h-2 rounded-full bg-surface-container-highest overflow-hidden">
+                            <div id="detectProgressBar" class="h-full bg-gradient-to-r from-primary to-tertiary transition-all duration-300" style="width: 0%;"></div>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] text-on-surface-variant">
+                            <span>Elapsed: <span id="detectElapsedTime">00:00</span></span>
+                            <span>ETA: <span id="detectEtaTime">--:--</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="candidateList" class="grid grid-cols-1 gap-3"></div>
+            </section>
+
+            <section class="space-y-4">
+                <label for="promptInput" class="font-headline text-xl text-on-surface/90">
+                    AI Background <span class="italic">Prompt</span>
+                </label>
+                <div class="space-y-3">
+                    <textarea
+                            id="promptInput"
+                            class="w-full bg-surface-container-low border-b border-outline-variant/30 focus:border-primary focus:ring-0 text-on-surface p-4 font-body text-sm leading-relaxed transition-all resize-none rounded-lg"
+                            placeholder="Describe the environment... e.g., 'Minimalist Parisian apartment with soft morning light'"
+                            rows="3"
+                    ></textarea>
+                    <button id="generateBgBtn" type="button" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-gradient-to-br from-primary to-on-primary-container text-on-primary font-label font-bold tracking-[0.16em] text-[11px] uppercase hover:opacity-90 transition-all disabled:opacity-60 disabled:cursor-not-allowed">
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                        <span id="generateBtnLabel">Generate Background</span>
+                    </button>
+                    <div id="generateProgressCard" class="hidden bg-surface-container-low rounded-lg border border-outline-variant/20 p-3 space-y-2">
+                        <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-on-surface-variant">
+                            <span>Generation Progress</span>
+                            <span id="generateProgressPercent">0%</span>
+                        </div>
+                        <div class="h-2 rounded-full bg-surface-container-highest overflow-hidden">
+                            <div id="generateProgressBar" class="h-full bg-gradient-to-r from-primary to-tertiary transition-all duration-300" style="width: 0%;"></div>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] text-on-surface-variant">
+                            <span>Elapsed: <span id="generateElapsedTime">00:00</span></span>
+                            <span>ETA: <span id="generateEtaTime">--:--</span></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Custom Background Upload -->
+            <section class="space-y-4">
+                <h3 class="font-label text-xs uppercase tracking-[0.2em] text-on-surface-variant">Your Background</h3>
+                <div id="backgroundUploadCard" class="w-full h-24 rounded-lg border border-dashed border-outline-variant/30 flex flex-col items-center justify-center gap-2 hover:bg-surface-container-high hover:border-primary/50 transition-all cursor-pointer group">
+                    <span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">cloud_upload</span>
+                    <span class="font-label text-[10px] text-on-surface-variant">Click to upload .png or .jpg</span>
+                </div>
+            </section>
+
+            <section class="space-y-4">
+                <div class="flex items-center justify-between gap-4">
+                    <h3 class="font-label text-xs uppercase tracking-[0.2em] text-on-surface-variant">Foreground Controls</h3>
+                    <div class="flex items-center gap-2">
+                        <button id="deleteLayerBtn" type="button" class="px-4 py-2 rounded-full border border-outline-variant/30 text-[11px] uppercase tracking-[0.2em] text-on-surface/80 hover:border-red-400/50 hover:text-red-300 transition-all">
+                            Delete Layer
+                        </button>
+                        <button id="resetTransformBtn" type="button" class="px-4 py-2 rounded-full border border-outline-variant/30 text-[11px] uppercase tracking-[0.2em] text-on-surface/80 hover:border-primary/40 hover:text-primary transition-all">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-surface-container-low rounded-lg p-4 space-y-3">
+                    <div class="flex items-center justify-between gap-3">
+                        <label for="layoutPresetSelect" class="text-[11px] uppercase tracking-[0.16em] text-on-surface-variant">Layout</label>
+                        <select
+                                id="layoutPresetSelect"
+                                class="px-3 py-2 rounded-full bg-surface border border-outline-variant/30 text-xs text-on-surface focus:outline-none focus:border-primary/60"
+                        >
+                            <option value="free">Free Move</option>
+                            <option value="center-stack">Center Stack</option>
+                            <option value="lineup">Lineup</option>
+                            <option value="grid">Grid</option>
+                        </select>
+                    </div>
+                    <p class="text-xs leading-relaxed text-on-surface-variant">
+                        Chọn layout để tự động remove nền cho các subject mới thêm và sắp xếp vị trí.
+                    </p>
+                </div>
+
+                <div class="bg-surface-container-low rounded-lg p-4 space-y-3">
+                    <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-on-surface-variant">
+                        <span>Scale</span>
+                        <span id="scaleValue">100%</span>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-on-surface-variant">
+                        <span>X</span>
+                        <span id="offsetXValue">0 px</span>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-on-surface-variant">
+                        <span>Y</span>
+                        <span id="offsetYValue">0 px</span>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-on-surface-variant">
+                        <span>Rotate</span>
+                        <span id="rotateValue">0deg</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input id="rotateAngleInput" type="number" min="0" max="359" step="1" value="0" class="w-24 px-3 py-2 rounded-full bg-surface border border-outline-variant/30 text-xs text-on-surface focus:outline-none focus:border-primary/60" />
+                        <button id="rotateApplyBtn" type="button" class="px-3 py-2 rounded-full border border-outline-variant/30 text-[10px] uppercase tracking-[0.16em] text-on-surface/80 hover:border-primary/40 hover:text-primary transition-all">
+                            Apply
+                        </button>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <button id="flipHBtn" type="button" class="px-3 py-2 rounded-full border border-outline-variant/30 text-[10px] uppercase tracking-[0.16em] text-on-surface/80 hover:border-primary/40 hover:text-primary transition-all">
+                            Flip H
+                        </button>
+                        <button id="flipVBtn" type="button" class="px-3 py-2 rounded-full border border-outline-variant/30 text-[10px] uppercase tracking-[0.16em] text-on-surface/80 hover:border-primary/40 hover:text-primary transition-all">
+                            Flip V
+                        </button>
+                        <button id="rotateLeftBtn" type="button" class="px-3 py-2 rounded-full border border-outline-variant/30 text-[10px] uppercase tracking-[0.16em] text-on-surface/80 hover:border-primary/40 hover:text-primary transition-all">
+                            Rotate -90
+                        </button>
+                        <button id="rotateRightBtn" type="button" class="px-3 py-2 rounded-full border border-outline-variant/30 text-[10px] uppercase tracking-[0.16em] text-on-surface/80 hover:border-primary/40 hover:text-primary transition-all">
+                            Rotate +90
+                        </button>
+                    </div>
+
+                    <p class="text-xs leading-relaxed text-on-surface-variant">
+                        Giữ chuột và kéo trực tiếp trên chủ thể để di chuyển. Lăn con lăn chuột trong vùng preview để phóng to hoặc thu nhỏ.
+                    </p>
+                    <p class="text-xs leading-relaxed text-on-surface-variant">
+                        Bật nút Cut để vào chế độ cắt. Khi đó giữ chuột trái để vẽ viền lasso; khi viền khép kín thì phần bên trong sẽ được tách thành layer riêng. Có thể double-click lên object để tách nhanh.
+                    </p>
+                    <p class="text-xs leading-relaxed text-on-surface-variant">
+                        Chuột phải chỉ dùng để kéo object. Dùng Delete Layer hoặc phím Delete để xóa layer đang chọn.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Background Color Selection -->
+            <section class="space-y-4">
+                <h3 class="font-label text-xs uppercase tracking-[0.2em] text-on-surface-variant">Atmospheric Tones</h3>
+                <div class="flex flex-wrap gap-4">
+                    <button type="button" class="tone-btn w-10 h-10 rounded-full bg-surface border-2 border-primary cursor-pointer ring-offset-2 ring-offset-surface ring-primary/20 ring-4" data-color="#131313"></button>
+                    <button type="button" class="tone-btn w-10 h-10 rounded-full bg-white cursor-pointer hover:scale-110 transition-transform" data-color="#FFFFFF"></button>
+                    <button type="button" class="tone-btn w-10 h-10 rounded-full bg-[#E5D3B3] cursor-pointer hover:scale-110 transition-transform" data-color="#E5D3B3"></button>
+                    <button type="button" class="tone-btn w-10 h-10 rounded-full bg-[#4A4A48] cursor-pointer hover:scale-110 transition-transform" data-color="#4A4A48"></button>
+                    <button type="button" class="tone-btn w-10 h-10 rounded-full bg-[#C2C5BB] cursor-pointer hover:scale-110 transition-transform" data-color="#C2C5BB"></button>
+                    <button type="button" class="tone-btn w-10 h-10 rounded-full bg-[#1A1A1A] cursor-pointer hover:scale-110 transition-transform" data-color="#1A1A1A"></button>
+                    <button type="button" class="w-10 h-10 rounded-full bg-gradient-to-tr from-primary/40 to-tertiary/40 flex items-center justify-center cursor-pointer hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-sm">palette</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Default Background Presets -->
+            <section class="space-y-4">
+                <h3 class="font-label text-xs uppercase tracking-[0.2em] text-on-surface-variant">Preset Scenes</h3>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="preset-item group relative aspect-square rounded-lg overflow-hidden cursor-pointer" data-preset-src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn88avnWf3WAwlgP0BOpwNC7VAiX2mCP5QkdGXJzy2HLwGmeiBufp67TZYPZabWvpB8WltMylPsUlI6ippKEp8qJf4sueZKS5RWZ2o3IFocc4oZAgAj6j_vGwkLMWenQ0YRaK536zLId83dyFr6-LcEJcIztbyiM-KCE-SkXYWY_5iP0BnvddRYPunmIphpbxEYaOAKaolYIFzYbjDwOAEn9D7_I9DHgCXnjdMbXRU-8o_ZHnKcBH9GTIfV-Wp2zWN5-YuCTxc3Tkc">
+                        <img alt="Office Preset" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn88avnWf3WAwlgP0BOpwNC7VAiX2mCP5QkdGXJzy2HLwGmeiBufp67TZYPZabWvpB8WltMylPsUlI6ippKEp8qJf4sueZKS5RWZ2o3IFocc4oZAgAj6j_vGwkLMWenQ0YRaK536zLId83dyFr6-LcEJcIztbyiM-KCE-SkXYWY_5iP0BnvddRYPunmIphpbxEYaOAKaolYIFzYbjDwOAEn9D7_I9DHgCXnjdMbXRU-8o_ZHnKcBH9GTIfV-Wp2zWN5-YuCTxc3Tkc"/>
+                        <div class="absolute inset-0 bg-surface/40 flex items-end p-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span class="font-label text-[10px] text-white">Atelier</span>
+                        </div>
+                    </div>
+
+                    <div class="preset-item group relative aspect-square rounded-lg overflow-hidden cursor-pointer" data-preset-src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcBvLLccO1EFZZIwRzRAOfL-D2tldA5JAYaht4s-WwwbOur4JqQl7a5Fiiem4sMSwJWWbbkEb5nebbCB7tKAICxq0GYL04tybz5OnOHExDtqxkCEaURo8dPnZgTAwxUybIG2QRTlWacwFYv_KAMCrklB64dThYGds4-nDK5pZu-Vy2WjS1mX10Z6LHHlRE8Tg5WkHDmJ_A1ZMIEl0o-O4C7IQndQytMnVUk3VgtjmFcy09owlskACKH5S91XKqMXB_8Khrm5nkilVa">
+                        <img alt="Gallery Preset" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcBvLLccO1EFZZIwRzRAOfL-D2tldA5JAYaht4s-WwwbOur4JqQl7a5Fiiem4sMSwJWWbbkEb5nebbCB7tKAICxq0GYL04tybz5OnOHExDtqxkCEaURo8dPnZgTAwxUybIG2QRTlWacwFYv_KAMCrklB64dThYGds4-nDK5pZu-Vy2WjS1mX10Z6LHHlRE8Tg5WkHDmJ_A1ZMIEl0o-O4C7IQndQytMnVUk3VgtjmFcy09owlskACKH5S91XKqMXB_8Khrm5nkilVa"/>
+                        <div class="absolute inset-0 bg-surface/40 flex items-end p-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span class="font-label text-[10px] text-white">Gallery</span>
+                        </div>
+                    </div>
+
+                    <div class="preset-item group relative aspect-square rounded-lg overflow-hidden cursor-pointer" data-preset-src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoFDvfCJ4FwR_mc5HPwlPJa9nx0RT187QrFn43bFQVnt6aqYmAP_KP3Ntti-ltPdaQcT8TbtFlZI7Ltq_PpQ2sNS7MvRAdTM7I7aK5nfJwwTI45J7zBkYr25c_n7lR1nHCsI5evZE7vXu2AoA4aKPhGsBrUdAGrsPkKUx_R3fg9UPJYW0tecjwfkcHJseH6hlq7uew8hs9jWsyTswFyBTYi09jTRUU40PbbBt5rELdh0Bsr2f-uPWXfqMLAhGpScQ-gfs5GrE26sHG">
+                        <img alt="Home Preset" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoFDvfCJ4FwR_mc5HPwlPJa9nx0RT187QrFn43bFQVnt6aqYmAP_KP3Ntti-ltPdaQcT8TbtFlZI7Ltq_PpQ2sNS7MvRAdTM7I7aK5nfJwwTI45J7zBkYr25c_n7lR1nHCsI5evZE7vXu2AoA4aKPhGsBrUdAGrsPkKUx_R3fg9UPJYW0tecjwfkcHJseH6hlq7uew8hs9jWsyTswFyBTYi09jTRUU40PbbBt5rELdh0Bsr2f-uPWXfqMLAhGpScQ-gfs5GrE26sHG"/>
+                        <div class="absolute inset-0 bg-surface/40 flex items-end p-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span class="font-label text-[10px] text-white">Residence</span>
+                        </div>
+                    </div>
+
+                    <div class="preset-item group relative aspect-square rounded-lg overflow-hidden cursor-pointer" data-preset-src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNO8pM4zwZEaaX28lX4jLBgMGVvQLuBnLhqbvkmvqc3-oWN4QsNF_suFaP5JlIBjBHJrvt4DNfOB6S0Iwqg2kWJTTvuqEUWkD4sjhFNaAN4WVGDtPWdEjx4A3Epj4XccAAvk21kvAr9gwkcHGN3RvaSGOGjwg83ozRiVUMH7R7kwOXhFskfnUkdhLdL_xtImlSeBoSHo-42_6rYdLIYdZ5jGq2Ah3Z6uR6etd1JyI3ZCWIFj0sWYLXXI4O78_cNQhnEs0M_kSUZPDP">
+                        <img alt="Abstract Preset" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNO8pM4zwZEaaX28lX4jLBgMGVvQLuBnLhqbvkmvqc3-oWN4QsNF_suFaP5JlIBjBHJrvt4DNfOB6S0Iwqg2kWJTTvuqEUWkD4sjhFNaAN4WVGDtPWdEjx4A3Epj4XccAAvk21kvAr9gwkcHGN3RvaSGOGjwg83ozRiVUMH7R7kwOXhFskfnUkdhLdL_xtImlSeBoSHo-42_6rYdLIYdZ5jGq2Ah3Z6uR6etd1JyI3ZCWIFj0sWYLXXI4O78_cNQhnEs0M_kSUZPDP"/>
+                        <div class="absolute inset-0 bg-surface/40 flex items-end p-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span class="font-label text-[10px] text-white">Abstract</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="bg-[#131313] border-t border-[#45474a]/15 w-full py-12 px-6 md:px-12">
+    <div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto gap-8">
+        <div class="text-[#dac769] font-headline italic text-lg">Digital Atelier</div>
+        <p class="font-['Manrope'] text-[12px] uppercase tracking-widest text-[#e5e2e1]/40 text-center">
+            © 2024 Digital Atelier. The Art of Refinement.
+        </p>
+        <div class="flex gap-8">
+            <a class="font-['Manrope'] text-[12px] uppercase tracking-widest text-[#e5e2e1]/40 hover:text-[#cabeff] transition-colors" href="#">Privacy</a>
+            <a class="font-['Manrope'] text-[12px] uppercase tracking-widest text-[#e5e2e1]/40 hover:text-[#cabeff] transition-colors" href="#">Terms</a>
+            <a class="font-['Manrope'] text-[12px] uppercase tracking-widest text-[#e5e2e1]/40 hover:text-[#cabeff] transition-colors" href="#">Editorial Guidelines</a>
+        </div>
+    </div>
+</footer>
+
+<script src="{{ url_for('static', filename='utils/remove-bg.js') }}"></script>
+</body>
+</html>

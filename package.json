@@ -1,0 +1,25 @@
+{
+  "name": "finalproject-removebg-group13",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TienVuGG/FINALPROJECT-RemoveBG-Group13.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/TienVuGG/FINALPROJECT-RemoveBG-Group13/issues"
+  },
+  "homepage": "https://github.com/TienVuGG/FINALPROJECT-RemoveBG-Group13#readme",
+  "description": "",
+  "dependencies": {
+    "docx": "^9.6.1",
+    "pdf-parse": "^2.4.5",
+    "pptxgenjs": "^4.0.1"
+  }
+}

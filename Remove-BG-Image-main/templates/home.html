@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Digital Atelier | Home</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300;0,400;0,700;1,300&family=Inter:wght@400;500&family=Manrope:wght@300;400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "tertiary-fixed": "#e6deff",
+            "secondary-fixed-dim": "#c8c6c8",
+            "on-tertiary-container": "#9782ff",
+            "tertiary-fixed-dim": "#cabeff",
+            "on-primary-fixed": "#211b00",
+            "on-background": "#e5e2e1",
+            "primary": "#dac769",
+            "primary-fixed-dim": "#dac769",
+            "surface-dim": "#131313",
+            "on-primary-fixed-variant": "#524700",
+            "on-primary-container": "#a5953d",
+            "secondary-fixed": "#e4e2e4",
+            "on-secondary-container": "#b7b4b7",
+            "surface": "#131313",
+            "surface-variant": "#353534",
+            "on-secondary-fixed-variant": "#474649",
+            "on-tertiary-fixed-variant": "#4723be",
+            "inverse-on-surface": "#313030",
+            "surface-bright": "#393939",
+            "inverse-primary": "#6c5e06",
+            "on-secondary-fixed": "#1b1b1d",
+            "primary-container": "#352d00",
+            "surface-container": "#201f1f",
+            "secondary-container": "#474649",
+            "secondary": "#c8c6c8",
+            "on-secondary": "#303032",
+            "error": "#ffb4ab",
+            "primary-fixed": "#f7e382",
+            "on-tertiary-fixed": "#1c0062",
+            "surface-container-low": "#1c1b1b",
+            "surface-tint": "#dac769",
+            "surface-container-highest": "#353534",
+            "on-error": "#690005",
+            "error-container": "#93000a",
+            "background": "#131313",
+            "on-primary": "#393000",
+            "outline": "#909095",
+            "inverse-surface": "#e5e2e1",
+            "tertiary": "#cabeff",
+            "surface-container-lowest": "#0e0e0e",
+            "on-tertiary": "#30009a",
+            "on-surface-variant": "#c6c6cb",
+            "on-error-container": "#ffdad6",
+            "tertiary-container": "#2d0091",
+            "on-surface": "#e5e2e1",
+            "outline-variant": "#45474a",
+            "surface-container-high": "#2a2a2a"
+          },
+          fontFamily: {
+            "headline": ["Noto Serif"],
+            "body": ["Inter"],
+            "label": ["Manrope"]
+          },
+          borderRadius: {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .glass-panel {
+      background: rgba(53, 53, 52, 0.6);
+      backdrop-filter: blur(20px);
+    }
+
+    .primary-gradient {
+      background: linear-gradient(135deg, #dac769 0%, #a5953d 100%);
+    }
+
+    .dashed-border {
+      background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='48' ry='48' stroke='%23DAC769' stroke-width='1' stroke-dasharray='8%2c 12' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
+    }
+
+    body {
+      background: #131313;
+    }
+  </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body selection:bg-primary/30">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131313]/60 backdrop-blur-xl flex justify-between items-center px-6 md:px-12 h-20">
+  <div class="text-2xl font-headline italic text-primary">Digital Atelier</div>
+
+  <div class="hidden md:flex items-center gap-10">
+    <a class="font-headline font-light tracking-tight text-primary border-b border-primary pb-1 transition-all duration-500" href="/">Home</a>
+    <a class="font-headline font-light tracking-tight text-[#e5e2e1]/60 hover:text-[#e5e2e1] transition-all duration-500" href="/remove-bg">Workspace</a>
+    <a class="font-headline font-light tracking-tight text-[#e5e2e1]/60 hover:text-[#e5e2e1] transition-all duration-500" href="#samples">Gallery</a>
+    <a class="font-headline font-light tracking-tight text-[#e5e2e1]/60 hover:text-[#e5e2e1] transition-all duration-500" href="#features">Credits</a>
+  </div>
+
+  <div class="flex items-center gap-6">
+    <button id="topUploadBtn" type="button" class="px-8 py-2.5 rounded-full primary-gradient text-on-primary font-label font-semibold text-sm tracking-wide hover:opacity-90 transition-all">
+      Upload
+    </button>
+    <span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors text-3xl">account_circle</span>
+  </div>
+</nav>
+
+<main class="pt-20">
+  <!-- Hero Section -->
+  <section class="min-h-[870px] flex flex-col lg:flex-row items-center px-6 md:px-12 lg:px-24 py-16 gap-12 lg:gap-20 max-w-[1600px] mx-auto">
+    <!-- Hero Visual (Left) -->
+    <div class="w-full lg:w-3/5 relative group">
+      <div class="absolute -top-10 -left-10 w-40 h-40 bg-tertiary/10 rounded-full blur-[80px]"></div>
+
+      <div class="relative rounded-xl overflow-hidden bg-surface-container-low aspect-[16/10] border border-outline-variant/15">
+        <img
+                class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-[2000ms] ease-out"
+                alt="Cinematic studio shot"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBe3ZTDKNHpQd_ya9V6qSfsYkuM3QjhQpZp5jLFks6lJYP7vVhRFQuyaa7em3CKVRYd4Xdn3s28eBgFSGeTg1L8d0mDVy7NECGkzOQa1YD_bKMteWtetSDz4Kkij3FD1Kxgp5YD3ON8b0AyUzcjI1VfQkTUEgzQZDf-YCIvroE0fj37kabNjzSmzMms1lFSuNM4ZlVHFSZXELEE3mvem-BRdmFY8bXFuxw57bM6gkmF3G3UiJk6ves-sM0OhcdxPqYwkkGH7LlMtiU8"
+        />
+
+        <div class="absolute inset-0 flex items-center justify-center bg-surface/20">
+          <div class="w-20 h-20 rounded-full glass-panel flex items-center justify-center border border-white/10 hover:scale-110 transition-all duration-500 cursor-pointer">
+            <span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+          </div>
+        </div>
+
+        <div class="absolute bottom-8 left-8 flex items-center gap-3 px-5 py-2.5 glass-panel rounded-full border border-white/5">
+          <div class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></div>
+          <span class="font-label text-xs uppercase tracking-[0.2em] text-tertiary">Processing Refinement...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Content / Upload (Right) -->
+    <div class="w-full lg:w-2/5 flex flex-col gap-10">
+      <header class="space-y-4">
+        <h1 class="text-5xl md:text-6xl font-headline font-light tracking-tight leading-[1.1] text-on-surface">
+          The Art of <span class="italic text-primary">Refinement.</span>
+        </h1>
+        <p class="font-body text-on-surface-variant text-lg leading-relaxed max-w-md">
+          Transform raw captures into curated masterpieces. Our neural engine isolates essence with editorial precision.
+        </p>
+      </header>
+
+      <div id="uploadArea" class="relative w-full aspect-square md:aspect-auto md:h-[320px] rounded-xl dashed-border flex flex-col items-center justify-center gap-6 group hover:bg-surface-container-low transition-colors duration-700 cursor-pointer">
+        <input id="fileInput" type="file" accept="image/*" class="hidden">
+
+        <div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+          <span class="material-symbols-outlined text-primary text-3xl">cloud_upload</span>
+        </div>
+
+        <div class="text-center">
+          <h3 class="font-headline text-xl font-light mb-1">Upload your canvas</h3>
+          <p class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Drag or Click to start</p>
+        </div>
+
+        <button id="browseBtn" type="button" class="px-10 py-3 rounded-full border border-outline-variant/30 font-label text-xs uppercase tracking-widest hover:border-primary/50 transition-colors">
+          Browse Files
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clickable Samples -->
+  <section id="samples" class="py-24 px-6 md:px-12 lg:px-24 bg-surface-container-low">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <span class="font-label text-xs uppercase tracking-[0.3em] text-tertiary mb-3 block">No image available?</span>
+          <h2 class="text-4xl font-headline font-light italic">Experience the Atelier</h2>
+        </div>
+        <p class="font-body text-on-surface-variant max-w-xs text-sm">
+          Select a curated sample to witness our removal engine in professional environments.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div class="group cursor-pointer" data-sample-src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7_nQnBn-QAmz2bsEST5v545GDy1plJJ4t4HzTzjHYt4e9vqSoEgnMj0ZmnNN0sbnyCgfY0IUR8rLth6WotQMyJopvkerf6wFZVUWh-3nbnVJB9AGemUe8X9gPmqmxpEzp03THTAajjMDvYSMai1h-sQXyoxz2JfBtZeZiJzkSIhbEgbvTOC6cwZK97vidTglj-n5fjXGFKu-WP6qK8xfPwLvzmMKei9n3QflxiL_qw4tCJbde8vNRiQ_kHUzswmq53cYxvzXhX2kb">
+          <div class="aspect-[4/5] rounded-xl overflow-hidden bg-surface-container mb-4">
+            <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" alt="Sample portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7_nQnBn-QAmz2bsEST5v545GDy1plJJ4t4HzTzjHYt4e9vqSoEgnMj0ZmnNN0sbnyCgfY0IUR8rLth6WotQMyJopvkerf6wFZVUWh-3nbnVJB9AGemUe8X9gPmqmxpEzp03THTAajjMDvYSMai1h-sQXyoxz2JfBtZeZiJzkSIhbEgbvTOC6cwZK97vidTglj-n5fjXGFKu-WP6qK8xfPwLvzmMKei9n3QflxiL_qw4tCJbde8vNRiQ_kHUzswmq53cYxvzXhX2kb">
+          </div>
+          <span class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant group-hover:text-primary transition-colors">Editorial Portrait</span>
+        </div>
+
+        <div class="group cursor-pointer" data-sample-src="https://lh3.googleusercontent.com/aida-public/AB6AXuCM48X0VkkXoJZWpos8qT6y_9LxqFKh5G5OmMrBrv9MGx-vzUuiUe75RAXgA9M9RYO38zha9ivJI3qK4uOIlpAlUfEdgtw_X6mRm74Rh33_3_xhQQTsK5u1KWAiVYXruje36aVwg5yCbaxUC9bbvbM1L8ZsD7UE5v_Wx0lXimx5zwcWz-67VtpDxqykvOdCmD9Tqv8LPqgPMa-NrJH8Blm7bfkdK08_FM0uv0Ff2TWADf0gHR2edvQkNACIT_88x4g0RkAHi5NPSu1K">
+          <div class="aspect-[4/5] rounded-xl overflow-hidden bg-surface-container mb-4">
+            <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" alt="Sample luxury watch" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCM48X0VkkXoJZWpos8qT6y_9LxqFKh5G5OmMrBrv9MGx-vzUuiUe75RAXgA9M9RYO38zha9ivJI3qK4uOIlpAlUfEdgtw_X6mRm74Rh33_3_xhQQTsK5u1KWAiVYXruje36aVwg5yCbaxUC9bbvbM1L8ZsD7UE5v_Wx0lXimx5zwcWz-67VtpDxqykvOdCmD9Tqv8LPqgPMa-NrJH8Blm7bfkdK08_FM0uv0Ff2TWADf0gHR2edvQkNACIT_88x4g0RkAHi5NPSu1K">
+          </div>
+          <span class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant group-hover:text-primary transition-colors">Product Minimal</span>
+        </div>
+
+        <div class="group cursor-pointer" data-sample-src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsOSyaeyX3AgpB9F6UGo2WVdEGXDiGEK1RTHIylzbqECh3RM7vg1WQEYQEk_Ie3JowxIlXotB-Go74IoBbvbfCmnqyUObqj4BAFIo1L87hmJRx5bfMRvchhXfpbtAkzfGI7c7xEiMKQgYJd0xOuEflNShy2eI7MCmnCWUFGk4VCAKm0r0Z9iJb1hr7AY6R0IqKpQTgQaNLkx-4vR3jiNdQAcemlckvL2-XtxCOVOgqYClm7bm22ai8Ve1CdG_5UuWaTLKnxmvXtKYh">
+          <div class="aspect-[4/5] rounded-xl overflow-hidden bg-surface-container mb-4">
+            <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" alt="Sample fashion editorial" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsOSyaeyX3AgpB9F6UGo2WVdEGXDiGEK1RTHIylzbqECh3RM7vg1WQEYQEk_Ie3JowxIlXotB-Go74IoBbvbfCmnqyUObqj4BAFIo1L87hmJRx5bfMRvchhXfpbtAkzfGI7c7xEiMKQgYJd0xOuEflNShy2eI7MCmnCWUFGk4VCAKm0r0Z9iJb1hr7AY6R0IqKpQTgQaNLkx-4vR3jiNdQAcemlckvL2-XtxCOVOgqYClm7bm22ai8Ve1CdG_5UuWaTLKnxmvXtKYh">
+          </div>
+          <span class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant group-hover:text-primary transition-colors">Fashion Editorial</span>
+        </div>
+
+        <div class="group cursor-pointer" data-sample-src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSI9y8Syrp2UAv-nREUDE6o6--sDIFIItAPu4CaRF91JvtoapSyhMCu1woMnj037jYYc0ipPKIMAh9wDIdTOlELcqH8n2L70o22yBzaxJGz9AeFaWp41Cus29XwFJRe_i-5SKl2wEVL-Qn9ZrbDkjIj1GDZAg8H6O1mpMuTMj3YB2Wa_yrm3gFp_Cgt3NKQtD-Qht8_vSZZHHHIdyQ6AwXEPAhSVsnaobwmzqhA6X2xFT2OKFZmo1BVSIit1jMGO_TrJ8H_U1cdAeY">
+          <div class="aspect-[4/5] rounded-xl overflow-hidden bg-surface-container mb-4">
+            <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" alt="Sample architectural model" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSI9y8Syrp2UAv-nREUDE6o6--sDIFIItAPu4CaRF91JvtoapSyhMCu1woMnj037jYYc0ipPKIMAh9wDIdTOlELcqH8n2L70o22yBzaxJGz9AeFaWp41Cus29XwFJRe_i-5SKl2wEVL-Qn9ZrbDkjIj1GDZAg8H6O1mpMuTMj3YB2Wa_yrm3gFp_Cgt3NKQtD-Qht8_vSZZHHHIdyQ6AwXEPAhSVsnaobwmzqhA6X2xFT2OKFZmo1BVSIit1jMGO_TrJ8H_U1cdAeY">
+          </div>
+          <span class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant group-hover:text-primary transition-colors">Modern Form</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="py-32 px-6 md:px-12 lg:px-24">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-16 lg:gap-24">
+        <div class="space-y-8">
+          <div class="w-14 h-14 rounded-full bg-surface-container-high flex items-center justify-center border border-outline-variant/10">
+            <span class="material-symbols-outlined text-primary text-2xl">auto_fix_high</span>
+          </div>
+          <div class="space-y-4">
+            <h3 class="text-3xl font-headline font-light">Neural Precision</h3>
+            <p class="font-body text-on-surface-variant leading-relaxed">
+              Advanced edge detection that honors hair, lace, and complex silhouettes with refined visual accuracy.
+            </p>
+          </div>
+          <div class="pt-4">
+            <a class="font-label text-xs uppercase tracking-widest text-tertiary flex items-center gap-2 hover:translate-x-2 transition-transform" href="/remove-bg">
+              Start Editing <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="space-y-8">
+          <div class="w-14 h-14 rounded-full bg-surface-container-high flex items-center justify-center border border-outline-variant/10">
+            <span class="material-symbols-outlined text-primary text-2xl">image</span>
+          </div>
+          <div class="space-y-4">
+            <h3 class="text-3xl font-headline font-light">Prompted Backgrounds</h3>
+            <p class="font-body text-on-surface-variant leading-relaxed">
+              Generate fresh backgrounds from text prompts, then combine them with the extracted subject in one workflow.
+            </p>
+          </div>
+          <div class="pt-4">
+            <a class="font-label text-xs uppercase tracking-widest text-tertiary flex items-center gap-2 hover:translate-x-2 transition-transform" href="/remove-bg">
+              View Workflow <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="space-y-8">
+          <div class="w-14 h-14 rounded-full bg-surface-container-high flex items-center justify-center border border-outline-variant/10">
+            <span class="material-symbols-outlined text-primary text-2xl">download</span>
+          </div>
+          <div class="space-y-4">
+            <h3 class="text-3xl font-headline font-light">Fast Export</h3>
+            <p class="font-body text-on-surface-variant leading-relaxed">
+              Download the processed result quickly for presentations, design drafts, storefront listings, and creative concepts.
+            </p>
+          </div>
+          <div class="pt-4">
+            <a class="font-label text-xs uppercase tracking-widest text-tertiary flex items-center gap-2 hover:translate-x-2 transition-transform" href="/remove-bg">
+              Open Workspace <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-[#131313] border-t border-[#45474a]/15 w-full py-12 px-6 md:px-12">
+  <div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto gap-8">
+    <div class="text-primary font-headline italic text-lg">Digital Atelier</div>
+
+    <div class="flex gap-10">
+      <a class="font-label text-[12px] uppercase tracking-widest text-[#e5e2e1]/40 hover:text-[#cabeff] transition-colors" href="#">Privacy</a>
+      <a class="font-label text-[12px] uppercase tracking-widest text-[#e5e2e1]/40 hover:text-[#cabeff] transition-colors" href="#">Terms</a>
+      <a class="font-label text-[12px] uppercase tracking-widest text-[#e5e2e1]/40 hover:text-[#cabeff] transition-colors" href="#">Editorial Guidelines</a>
+    </div>
+
+    <div class="font-label text-[12px] uppercase tracking-widest text-[#e5e2e1]/40 text-center md:text-right">
+      © 2024 Digital Atelier. The Art of Refinement.
+    </div>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='utils/home.js') }}"></script>
+</body>
+</html>

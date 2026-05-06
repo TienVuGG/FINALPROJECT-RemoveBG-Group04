@@ -1,0 +1,17 @@
+path: D:/datasets/fruits-seg
+train: images/train
+val: images/val
+test: images/test
+
+# Replace with your exact fruit classes in label index order.
+names:
+  0: banana
+  1: orange
+  2: watermelon
+  3: pineapple
+  4: guava
+  5: dragon_fruit
+  6: rambutan
+  7: lychee
+  8: starfruit
+  9: custard_apple

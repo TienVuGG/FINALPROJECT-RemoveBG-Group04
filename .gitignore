@@ -1,0 +1,29 @@
+# Node
+node_modules/
+.npm-cache/
+
+# IDE
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# ML artifacts (chỉ giữ nếu bạn chắc chắn không commit model)
+# *.pt
+# *.pth
+# *.h5
+
+# Data / Models
+data/
+models/
+# !data/sample.csv   # bỏ comment nếu cần giữ file mẫu
+
+# OS
+.DS_Store
+Thumbs.db
